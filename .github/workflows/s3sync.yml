@@ -5,17 +5,20 @@ on:
     branches:
     - main
 
+permissions:
+  id-token: write # lets the job get a GitHub OIDC token to assume the AWS role
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Set AWS credentials
-      uses: aws-actions/configure-aws-credentials@v1
+      uses: aws-actions/configure-aws-credentials@v6
       with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        role-to-assume: arn:aws:iam::870257933230:role/airplan-alexjbuck-com-deploy
         aws-region: us-east-1
     - name: Copy to bucket
       run: |
